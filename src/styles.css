@@ -1,0 +1,44 @@
+:root{--bg:#0a0a0b;--ink:#f1f1ee;--mute:#8a8f98;--line:#2a2d33;--acc:#46b8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eeeeeb;--ink:#101012;--mute:#5d6470;--line:#cfd2d8;--acc:#0a74bd}}
+:root[data-theme="dark"]{--bg:#0a0a0b;--ink:#f1f1ee;--mute:#8a8f98;--line:#2a2d33;--acc:#46b8ff}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.page{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:56px;align-items:start}
+.portrait{position:sticky;top:max(20px,env(safe-area-inset-top,0px));margin:0;padding:28px 0;width:100%;max-width:min(380px,calc((100svh - 90px)*.62));justify-self:center}
+.p3d{display:block;width:100%;color:var(--ink);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.p3d:active{cursor:grabbing}
+.hint{margin-top:8px;text-align:center;color:var(--mute);font:400 12px "DM Mono",monospace}
+.main{min-width:0;padding-top:36px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mark{margin:0 0 14px;font:500 min(16px,calc((100vw - 40px)/25.8)) / 1 "DM Mono",ui-monospace,monospace;white-space:pre;color:var(--ink);overflow:hidden}
+.handle{font:400 13px "DM Mono",monospace;color:var(--mute);margin:0 0 34px}
+.bio{font-size:clamp(26px,4.2vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:0 0 16px;max-width:19ch}
+.proof{font-size:clamp(17px,2.2vw,20px);color:var(--mute);margin:0 0 6px;max-width:34ch}
+.sub{color:var(--mute);margin:0 0 28px;max-width:46ch;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:2px 20px}
+.l{display:inline-block;padding:8px 0;font:500 14px "DM Mono",monospace;text-decoration:none;color:var(--ink);background:none;border:0;cursor:pointer}
+.l::before{content:"[ ";color:var(--mute)}.l::after{content:" ]";color:var(--mute)}
+.l:hover,.l.main{color:var(--acc)}
+.menu{padding:88px 0 40px}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+.menu>p{margin:0;color:var(--mute);max-width:48ch;font-size:15px}
+.rule{font:400 13px "DM Mono",monospace;color:var(--line);overflow:hidden;white-space:nowrap;margin:18px 0 4px;user-select:none}
+.tog{display:flex;gap:16px;margin:10px 0 6px}
+.tog button{font:500 13px "DM Mono",monospace;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:6px 0;cursor:pointer}
+.tog button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.row{display:grid;grid-template-columns:1.6ch minmax(0,auto) minmax(14px,1fr) auto;column-gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:18px 0;cursor:pointer}
+.cur{color:var(--acc);font-family:"DM Mono",monospace}
+.rn{font-weight:600;font-size:clamp(17px,4.4vw,22px);line-height:1.2}
+.lead{align-self:end;border-bottom:2px dotted var(--mute);margin-bottom:.4em;opacity:.6}
+.rp{font:500 clamp(15px,4vw,19px) "DM Mono",monospace;white-space:nowrap}
+.rd{grid-column:2/-1;color:var(--mute);font-size:14px;margin-top:5px;max-width:56ch}
+.row:hover .rn,.row[aria-pressed="true"] .rn{color:var(--acc)}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
+.cta p{margin:0;color:var(--mute);max-width:44ch;font-size:15px}
+.note{color:var(--mute);font:400 12px "DM Mono",monospace;margin:14px 0 0}
+footer{padding:28px 0 44px;color:var(--mute);font:400 13px "DM Mono",monospace;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (max-width:860px){.page{grid-template-columns:1fr;gap:0}.portrait{position:static;max-width:min(300px,100%);padding:16px 0 0}.main{padding-top:20px}.menu{padding-top:64px}}
